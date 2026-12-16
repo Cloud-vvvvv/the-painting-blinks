@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Painting Blinks — a living-museum spot-the-difference hunt</title>
+<style>
+  html{background:#0d1019}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(#171c2e,#0d1019)}
+  #stage{display:flex;align-items:center;justify-content:center;height:100vh}
+  canvas{cursor:crosshair;display:block;width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="paintWobble" x="-2%" y="-2%" width="104%" height="104%">
+<feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/>
+</filter></defs></svg>
+<div id="stage"><canvas id="game" width="1280" height="720"></canvas></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
